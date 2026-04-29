@@ -1,0 +1,13 @@
+{
+  "failure": {
+    "text": "基板の組み付け位置ずれ",
+    "happens_at_proc": "Station:S02",
+    "state_id": "S-002",
+    "object_component_id": "O-003",
+    "object_parameter_id": "O-011"
+  },
+  "functions": [
+    {"text": "基板をチャックする", "happens_at_proc": "Station:S01", "action_id": "A-004", "object_component_id": "O-003", "object_parameter_id": "O-013"},
+    {"text": "基板にチップを組み付ける", "happens_at_proc": "Station:S02", "action_id": "A-006", "object_component_id": "O-004", "object_parameter_id": "O-011"}
+  ]
+}

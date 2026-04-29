@@ -1,0 +1,9 @@
+entity,class,source_csv
+基板をチャックする,function,sample_fmea.csv
+基板にチップを組み付ける,function,sample_fmea.csv
+ワークを撮影する,function,sample_fmea.csv
+基板の組み付け位置ずれ,failure,sample_fmea.csv
+画像検査における誤判定,failure,sample_fmea.csv
+チャック位置ずれ,cause,sample_fmea.csv
+基板への異物付着,cause,sample_fmea.csv
+カメラの焦点ずれ,cause,sample_fmea.csv

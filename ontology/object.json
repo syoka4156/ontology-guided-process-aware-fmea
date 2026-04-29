@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    {"id": "O-001", "label": "component", "parent": null, "aliases": []},
+    {"id": "O-002", "label": "部品・ワーク", "parent": "O-001", "aliases": ["ワーク"]},
+    {"id": "O-003", "label": "基板", "parent": "O-002", "aliases": ["PCB"]},
+    {"id": "O-004", "label": "チップ", "parent": "O-002", "aliases": []},
+    {"id": "O-005", "label": "設備・治具", "parent": "O-001", "aliases": []},
+    {"id": "O-006", "label": "チャック", "parent": "O-005", "aliases": ["把持治具"]},
+    {"id": "O-007", "label": "カメラ", "parent": "O-005", "aliases": ["画像センサ"]},
+    {"id": "O-010", "label": "parameter", "parent": null, "aliases": []},
+    {"id": "O-011", "label": "位置", "parent": "O-010", "aliases": ["座標"]},
+    {"id": "O-012", "label": "外観", "parent": "O-010", "aliases": ["画像"]},
+    {"id": "O-013", "label": "把持力", "parent": "O-010", "aliases": ["チャック力"]}
+  ]
+}

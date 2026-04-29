@@ -1,0 +1,19 @@
+[project]
+name = "ontology-guided-process-aware-fmea"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.2.6",
+    "openai>=2.32.0",
+    "pandas>=2.3.3",
+    "pydantic>=2.13.3",
+    "rapidfuzz>=3.14.5",
+    "scikit-learn>=1.7.2",
+    "torch==1.13.1+cu117",
+    "torch-geometric>=2.7.0",
+]
+
+[tool.uv]
+extra-index-url = ["https://download.pytorch.org/whl/cu117"]

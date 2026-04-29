@@ -1,0 +1,10 @@
+{
+  "nodes": [
+    {"id": "S-001", "label": "モノ要因", "parent": null, "aliases": []},
+    {"id": "S-002", "label": "位置ずれ", "parent": "S-001", "aliases": ["位置ズレ", "ずれ"]},
+    {"id": "S-003", "label": "異物付着", "parent": "S-001", "aliases": ["異物", "汚れ"]},
+    {"id": "S-004", "label": "機能低下", "parent": "S-001", "aliases": ["低下"]},
+    {"id": "S-005", "label": "ヒト要因", "parent": null, "aliases": []},
+    {"id": "S-006", "label": "誤作業", "parent": "S-005", "aliases": ["作業ミス"]}
+  ]
+}

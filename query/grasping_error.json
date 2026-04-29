@@ -1,0 +1,12 @@
+{
+  "failure": {
+    "text": "基板のチャックミス",
+    "happens_at_proc": "Station:S01",
+    "state_id": "S-006",
+    "object_component_id": "O-006",
+    "object_parameter_id": "O-013"
+  },
+  "functions": [
+    {"text": "基板をチャックする", "happens_at_proc": "Station:S01", "action_id": "A-004", "object_component_id": "O-003", "object_parameter_id": "O-013"}
+  ]
+}

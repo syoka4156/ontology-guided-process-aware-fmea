@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    {"id": "A-001", "label": "移動", "parent": null, "aliases": []},
+    {"id": "A-002", "label": "搬送", "parent": "A-001", "aliases": ["運搬"]},
+    {"id": "A-003", "label": "保持", "parent": null, "aliases": []},
+    {"id": "A-004", "label": "把持", "parent": "A-003", "aliases": ["チャック"]},
+    {"id": "A-005", "label": "組立", "parent": null, "aliases": []},
+    {"id": "A-006", "label": "組付", "parent": "A-005", "aliases": ["取り付け", "組み付け"]},
+    {"id": "A-007", "label": "検査", "parent": null, "aliases": []},
+    {"id": "A-008", "label": "外観検査", "parent": "A-007", "aliases": ["画像検査"]}
+  ]
+}

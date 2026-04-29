@@ -1,0 +1,9 @@
+type,text,action_text,action_id,action_new_parent,action_new_label,state_text,state_id,state_new_parent,state_new_label,object_component_text,object_component_id,object_component_new_parent,object_component_new_label,object_parameter_text,object_parameter_id,object_parameter_new_parent,object_parameter_new_label,status
+function,基板をチャックする,チャック,A-004,,, ,,,,,基板,O-003,,,把持力,O-013,,,
+function,基板にチップを組み付ける,組み付け,A-006,,,,,,チップ,O-004,,,位置,O-011,,,
+function,ワークを撮影する,検査,A-008,,,,,,カメラ,O-007,,,外観,O-012,,,
+failure,基板の組み付け位置ずれ,,, ,位置ずれ,S-002,,,基板,O-003,,,位置,O-011,,,
+failure,画像検査における誤判定,,, ,誤作業,S-006,,,カメラ,O-007,,,外観,O-012,,,
+failure,チャック位置ずれ,,, ,位置ずれ,S-002,,,チャック,O-006,,,位置,O-011,,,
+failure,基板への異物付着,,, ,異物付着,S-003,,,基板,O-003,,,外観,O-012,,,
+failure,カメラの焦点ずれ,,, ,位置ずれ,S-002,,,カメラ,O-007,,,位置,O-011,,,

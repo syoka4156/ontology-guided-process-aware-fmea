@@ -1,0 +1,8 @@
+source,target,relation
+Station:S01,基板をチャックする,happens_At
+Station:S02,基板にチップを組み付ける,happens_At
+Station:S03,ワークを撮影する,happens_At
+基板の組み付け位置ずれ,チャック位置ずれ,has_Cause
+基板の組み付け位置ずれ,基板への異物付着,has_Cause
+画像検査における誤判定,カメラの焦点ずれ,has_Cause
+画像検査における誤判定,基板への異物付着,has_Cause

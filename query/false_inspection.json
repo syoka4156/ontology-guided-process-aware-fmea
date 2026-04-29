@@ -1,0 +1,13 @@
+{
+  "failure": {
+    "text": "画像検査における誤判定",
+    "happens_at_proc": "Station:S03",
+    "state_id": "S-006",
+    "object_component_id": "O-007",
+    "object_parameter_id": "O-012"
+  },
+  "functions": [
+    {"text": "基板にチップを組み付ける", "happens_at_proc": "Station:S02", "action_id": "A-006", "object_component_id": "O-004", "object_parameter_id": "O-011"},
+    {"text": "ワークを撮影する", "happens_at_proc": "Station:S03", "action_id": "A-008", "object_component_id": "O-007", "object_parameter_id": "O-012"}
+  ]
+}
