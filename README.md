@@ -174,4 +174,6 @@ python src/train_rgcn.py predict \
 
 ## Citation
 
-Citation information will be added after publication.
+```Text
+Okazaki, S., Kaminishi, K., Fujiu, T., Wang, Y., & Ota, J. (2025). Fault Cause Identification across Manufacturing Lines through Ontology-Guided and Process-Aware FMEA Graph Learning with LLMs. arXiv preprint arXiv:2510.15428.
+```
