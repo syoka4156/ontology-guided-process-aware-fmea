@@ -7,8 +7,6 @@ This repository provides a reference implementation for the paper:
 Due to confidentiality restrictions, the original industrial FMEA datasets cannot be released.  
 This repository instead includes anonymised sample data, ontology schema files, and executable scripts to reproduce the proposed pipeline.
 
----
-
 ## Overview
 
 This work proposes a framework that enables reuse of FMEA knowledge across manufacturing lines by combining:
@@ -16,8 +14,6 @@ This work proposes a framework that enables reuse of FMEA knowledge across manuf
 - Ontology-guided LLM-based information extraction
 - Knowledge graph construction from FMEA and process relations
 - Graph neural network reasoning for fault cause identification
-
----
 
 ## Pipeline
 
@@ -43,7 +39,12 @@ The full pipeline consists of:
    - Construct a query subgraph
    - Rank candidate causes
 
----
+The released graph model settings:
+
+- Full ontology-based relations are used.
+- Process-flow information is represented using `happens_At` and `precedes` relations.
+- Process-order bias is applied during training and inference.
+- R-GCN is used for relational message passing, with ComplEx scoring for link prediction by default.
 
 ## Repository structure
 
@@ -73,13 +74,17 @@ Install dependencies using uv:
 uv sync
 ```
 
-## Environment setup
+## OpenAI API key
 
-If you use LLM-based extraction or OpenAI embeddings:
+LLM-assisted slot extraction, query construction, and OpenAI embeddings require an OpenAI API key.
+
+Set it once as an environment variable:
 
 ```bash
 export OPENAI_API_KEY=your_api_key
 ```
+
+The `hash` embedding option does not require an OpenAI API key and is useful for checking the pipeline on sample data.
 
 ## Usage
 
@@ -107,23 +112,29 @@ Outputs:
 - `kg.csv`
 - `entity_type.csv`
 
-### 3. Train R-GCN model
+### 3. Train the R-GCN model
+
+Using deterministic hash embeddings:
 
 ```bash
-python src/train_rgcn.py \
+python src/train_rgcn.py train \
   --nodes dataset/kg_nodes.csv \
   --edges dataset/kg_edges.csv \
   --epochs 50 \
   --embed-provider hash
 ```
 
-### Model configuration
+Using OpenAI embeddings with PCA compression:
 
-The released implementation corresponds to the concept + flow setting described in the paper:
-
-- Full ontology-based relations are used
-- Process-order bias (precedes) is incorporated
-- R-GCN + ComplEx scoring is used for link prediction
+```bash
+python src/train_rgcn.py train \
+  --nodes dataset/kg_nodes.csv \
+  --edges dataset/kg_edges.csv \
+  --epochs 50 \
+  --embed-provider openai \
+  --openai-model text-embedding-3-small \
+  --text-dim 128
+```
 
 ### 4. Build query (optional)
 
@@ -136,10 +147,10 @@ python src/query_builder.py \
 ### 5. Run inference (cause ranking)
 
 ```bash
-python src/predict.py \
+python src/train_rgcn.py predict \
   --nodes dataset/kg_nodes.csv \
   --edges dataset/kg_edges.csv \
-  --model runs/rgcn_has_cause/model.pt \
+  --runs-dir runs/rgcn_has_cause \
   --query query/chip_misalignment.json \
   --topk 10
 ```
